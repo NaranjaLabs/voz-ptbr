@@ -1,0 +1,19 @@
+voz-ptbr — webapp
+=================
+
+Aplicação estática que roda o modelo de voz pt-BR (4,5 M parâmetros, ONNX int8)
+inteiramente no navegador, com ONNX Runtime Web (WebGPU ou WASM) e o fonemizador
+dizione-ptbr-js. Nada do que a pessoa digita sai do dispositivo.
+
+Créditos e licenças de terceiros
+--------------------------------
+- tiny-voca (Muhammed Nazeem) — Apache-2.0. Arquitetura, treino e demo web originais.
+- tiny-voca-ptbr (SemFence / Gustavo Toledo) — Apache-2.0. Adaptação pt-BR e demo web.
+  worker.js, tokens.js e player.js desta pasta são adaptações do demo web do
+  tiny-voca-ptbr (Apache-2.0) e do demo original do tiny-voca (Apache-2.0).
+- dizione-ptbr-js (SemFence) — Apache-2.0 (código) e CC-BY-4.0 (léxico derivado do
+  dicionário MFA). Arquivos em public/assets/dizione/, com LICENSE e NOTICE próprios.
+- ONNX Runtime Web 1.22.0 (Microsoft) — MIT. Arquivos em public/assets/ort/.
+- Modelo e dados de treino: treinado do zero para este estudo, com áudio sintético do
+  Kokoro-82M (Apache-2.0, vozes pf_dora e pm_alex) e frases do semfence/ptbr-sentences
+  (CC-BY-4.0). Pesos e código do modelo: Apache-2.0.
