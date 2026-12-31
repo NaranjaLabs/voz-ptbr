@@ -1,6 +1,6 @@
 // Service worker: guarda a página e todos os arquivos do modelo para abrir offline.
 // Suba CACHE_VERSION quando qualquer arquivo de public/ mudar (o nginx serve sw.js com no-cache).
-const CACHE_VERSION = "voz-ptbr-shell-v1";
+const CACHE_VERSION = "voz-ptbr-shell-v2";
 const PRECACHE = [
   "./",
   "index.html",
