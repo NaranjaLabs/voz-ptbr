@@ -3,43 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>voz-ptbr (rascunho)</title>
+<title>voz-ptbr, da Naranja Labs: voz em português do Brasil</title>
+<meta name="description" content="Escreva em português do Brasil e ouça na hora. Um modelo de voz de 4,5 milhões de parâmetros que roda inteiro no navegador. Um produto da Naranja Labs.">
+<meta name="theme-color" content="#FFFDFB">
+<link rel="icon" type="image/svg+xml" href="assets/marca/favicon.svg">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>voz-ptbr — rascunho de teste</h1>
-<textarea id="text" rows="4" cols="60">Bom dia! Este é o nosso gerador de voz em português do Brasil.</textarea><br>
-<label>Voz <select id="voice"><option value="0">F</option><option value="1">M</option></select></label>
-<label>Velocidade <input id="speed" type="range" min="0.6" max="1.5" step="0.05" value="1"></label>
-<button id="speak">Falar</button>
-<button id="stop">Parar</button>
-<pre id="log"></pre>
-<script src="player.js"></script>
-<script>
-const $ = (id) => document.getElementById(id);
-const log = (m) => { $("log").textContent += m + "\n"; };
-let context, player, ready = false, request = 0;
-const worker = new Worker("worker.js", { type: "module" });
-worker.onmessage = ({ data }) => {
-  if (data.type === "status") { log("status: " + data.text + (data.progress ? " " + Math.round(data.progress * 100) + "%" : "")); }
-  else if (data.type === "ready") { ready = true; log("ready: " + JSON.stringify(data)); }
-  else if (data.type === "sentence") { player.add(data.audio, data.sampleRate); log("sentence " + data.index + ": " + data.phonemes.slice(0, 60)); }
-  else if (data.type === "done") { player.end(); log("done: " + JSON.stringify({ totalTime: data.totalTime, modelTime: data.modelTime, phonemeTime: data.phonemeTime, provider: data.provider, samples: data.audio.length })); window.__lastDone = data; }
-  else if (data.type === "error") { log("ERRO: " + data.message); window.__lastError = data.message; }
-};
-worker.onerror = (e) => log("worker error: " + e.message);
-worker.postMessage({ type: "load", provider: new URLSearchParams(location.search).get("provider") });
+<a class="skip" href="#text">Ir para o texto</a>
 
-function speak() {
-  if (!ready) return;
-  if (!context) context = new AudioContext();
-  if (!player) player = livePlayer(context);
-  request += 1;
-  player.begin();
-  worker.postMessage({ type: "speak", id: request, text: $("text").value, voice: Number($("voice").value), speed: Number($("speed").value) });
-  window.__speaking = true;
-}
-$("speak").onclick = speak;
-$("stop").onclick = () => { if (player) player.stop(); };
-</script>
+<header class="brandbar">
+  <img src="assets/marca/naranja-labs.svg" alt="Naranja Labs" width="186" height="28">
+  <p>Um produto da Naranja Labs</p>
+</header>
+
+<main>
+<div class="hero">
+  <div class="masthead">
+    <h1>
+      <span class="sr">voz-ptbr</span>
+      <!-- Lettering built from the same shapes as the score: triangle, disc, bar, ring. -->
+      <svg class="wordmark" viewBox="0 0 610 160" aria-hidden="true" focusable="false">
+        <g class="ink">
+          <path d="M0 40h88L44 120z"/>
+          <path d="M188 40h74v19l-43 41h43v20h-76v-19l43-41h-41z"/>
+          <path d="M328 40h20v120h-20z"/>
+          <path d="M426 8h20v112h-20zM412 40h48v20h-48z"/>
+          <path d="M474 0h20v120h-20z"/>
+          <path d="M568 40h20v80h-20z"/>
+        </g>
+        <g class="ring"><circle cx="368" cy="80" r="30"/><circle cx="514" cy="80" r="30"/><path d="M578 82a32 32 0 0 1 32-32"/></g>
+        <circle class="vowel" cx="137" cy="80" r="40"/>
+        <path class="hiss" d="M276 70h38v20h-38z"/>
+      </svg>
+    </h1>
+    <p class="intro">Escreva em português do Brasil e ouça na hora. É um modelo de voz (TTS) com 4,5&nbsp;milhões de parâmetros que roda 100% no seu navegador e, depois de carregado, funciona até sem internet.</p>
+  </div>
+
+  <form id="instrument" class="instrument" aria-label="Gerador de voz" novalidate>
+    <div class="panel onDark">
+      <div class="score">
+        <canvas id="score" aria-hidden="true"></canvas>
+        <div id="rail" class="rail" role="progressbar" aria-label="Carregamento do modelo" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      </div>
+
+      <div class="state" id="state" data-kind="loading">
+        <p class="message"><span id="status" role="status">Preparando o gerador de voz</span><span id="detail" class="detail" aria-hidden="true"></span></p>
+        <button type="button" id="retry" class="link" hidden>Tentar de novo</button>
+        <p class="engine" id="engine">Cerca de 30&nbsp;MB na primeira visita</p>
+      </div>
+    </div>
+
+    <div class="desk">
+      <div class="writing">
+        <div class="labelrow">
+          <label for="text">Texto</label>
+          <span class="tools"><output id="count" for="text"></output><button type="button" id="clear" class="link">Limpar</button></span>
+        </div>
+        <!-- The mirror sits under the textarea with the same metrics: it sets the height and paints the spoken sentence. -->
+        <div class="paper">
+          <div class="stack">
+            <div class="mirror" id="mirror" aria-hidden="true"></div>
+            <textarea id="text" lang="pt-BR" rows="1" spellcheck="true" placeholder="Escreva aqui o que a voz vai dizer." aria-describedby="status">Oi! Eu sou uma voz que mora no seu navegador. Escreva qualquer coisa e eu leio em voz alta.</textarea>
+          </div>
+        </div>
+        <div class="examples" role="group" aria-label="Textos de exemplo">
+          <span class="lead">Experimente</span>
+          <button type="button" class="chip" data-text="Bom dia! O café custa R$ 7,50 e a padaria abre às 6h30.">Preço e hora</button>
+          <button type="button" class="chip" data-text="Quantas pessoas vêm para a conferência de setembro?">Pergunta</button>
+          <button type="button" class="chip" data-text="O sabiá cantou na laranjeira enquanto a chuva fina molhava o quintal inteiro.">Sabiá</button>
+          <button type="button" class="chip" data-text="O rato roeu a roupa do rei de Roma. A rainha, com raiva, resolveu remendar.">Trava-língua</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <fieldset class="voices">
+          <legend>Voz</legend>
+          <div class="segments">
+            <label><input type="radio" name="voice" value="0" checked><span><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 0v16M5.4 0v16M9.8 0v16M14.2 0v16M18.6 0v16M23 0v16" stroke-width="2"/></svg>Feminina</span></label>
+            <label><input type="radio" name="voice" value="1"><span><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2.5 0v16M12 0v16M21.5 0v16" stroke-width="5"/></svg>Masculina</span></label>
+          </div>
+        </fieldset>
+        <div class="speed">
+          <div class="labelrow"><label for="speed">Velocidade</label><output id="speedValue" for="speed">1,00×</output></div>
+          <input id="speed" type="range" min="0.6" max="1.6" step="0.05" value="1">
+          <div class="ticks" aria-hidden="true"><span>0,6</span><span>1</span><span>1,6</span></div>
+        </div>
+        <div class="go">
+          <button type="submit" id="speak" class="speak" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M4 2l18 10L4 22z"/><path class="stop" d="M4 4h16v16H4z"/></svg>
+            <span id="speakLabel">Ouvir</span>
+          </button>
+          <p class="keys"><span><kbd id="modKey">Ctrl</kbd> <kbd>Enter</kbd> ouvir</span><span><kbd>Esc</kbd> parar</span></p>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+  <section class="take" aria-labelledby="takeTitle">
+    <h2 id="takeTitle">Última gravação</h2>
+    <dl class="stats">
+      <div><dt>Áudio gerado</dt><dd id="statAudio">–</dd></div>
+      <div><dt>Tempo do modelo</dt><dd id="statModel">–</dd></div>
+      <div><dt>Fator de tempo real</dt><dd id="statFactor">–</dd></div>
+      <div><dt>Processado em</dt><dd id="statProvider">–</dd></div>
+    </dl>
+    <button type="button" id="download" class="download" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M3 21h18"/></svg>Baixar WAV
+    </button>
+    <details class="phonemes" id="phonemes" open>
+      <summary>Fonemas</summary>
+      <p id="phonemesEmpty">Os sons de cada frase aparecem aqui quando você ouvir um texto.</p>
+      <ol id="lines"></ol>
+    </details>
+  </section>
+
+  <section class="legend onDark" aria-labelledby="legendTitle">
+    <div class="legendIntro">
+      <h2 id="legendTitle">Cada som tem uma forma</h2>
+      <p>Antes de falar, o voz-ptbr converte o texto em fonemas. O desenho lá em cima é essa lista: enquanto você digita ele é um rascunho feito pelas letras; quando você ouve, passa a usar os fonemas e o volume do áudio de verdade.</p>
+    </div>
+    <ul class="shapes">
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="vowel" cx="24" cy="48" r="23"/><circle class="vowel" cx="60" cy="13" r="11"/></svg><h3>Vogais</h3><p>Quanto mais aberta a boca, maior e mais baixo o disco: <i>a</i> embaixo, <i>i</i> e <i>u</i> no alto.</p></li>
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="vowelring" cx="36" cy="40" r="22"/></svg><h3>Vogais nasais</h3><p>O disco fica oco quando o ar também sai pelo nariz, como em <i>pão</i> e <i>bem</i>.</p></li>
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><path class="ink" d="M14 4h7v64h-7zM42 4h16v64H42z"/></svg><h3>Explosões</h3><p>Barra fina para <i>p</i>, <i>t</i>, <i>k</i>; grossa quando a garganta vibra junto, em <i>b</i>, <i>d</i>, <i>g</i>.</p></li>
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><path class="hiss" d="M6 4h4v64H6zM16 4h4v64h-4zM26 4h4v64h-4zM42 4h6v64h-6zM54 4h6v64h-6zM66 4h6v64h-6z"/></svg><h3>Chiados</h3><p>Listras para o ar que raspa: <i>f</i>, <i>s</i>, <i>ch</i>. Mais grossas em <i>v</i>, <i>z</i>, <i>j</i>.</p></li>
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><path class="ink" d="M4 68a32 32 0 0 1 64 0z"/></svg><h3>Consoantes nasais</h3><p>Meio disco para <i>m</i>, <i>n</i> e <i>nh</i>.</p></li>
+      <li><svg viewBox="0 0 72 72" aria-hidden="true"><path class="ink" d="M4 68L40 4v64zM52 68L62 28h8L60 68z"/></svg><h3>Líquidas</h3><p>Triângulo para <i>l</i> e <i>lh</i>, um traço inclinado para o <i>r</i> de <i>caro</i>.</p></li>
+    </ul>
+  </section>
+
+  <section class="about" aria-labelledby="aboutTitle">
+    <div class="aboutIntro">
+      <h2 id="aboutTitle">Sobre</h2>
+      <p>O voz-ptbr é a voz sintética da Naranja Labs para o português do Brasil.</p>
+      <p>O texto que você escreve e o áudio que sai dele ficam no seu aparelho. Não há servidor de voz, conta nem envio de dados.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Tamanho</dt><dd>4,5 milhões de parâmetros</dd></div>
+      <div><dt>Arquivo</dt><dd>8,6 MB, em ONNX int8</dd></div>
+      <div><dt>Som</dt><dd>24 kHz, mono</dd></div>
+      <div><dt>Vozes</dt><dd>2 fixas: feminina (F) e masculina (M)</dd></div>
+      <div><dt>Treino</dt><dd>Do zero, com o Kokoro-82M como professor</dd></div>
+      <div><dt>Fonemas</dt><dd>dizione-ptbr</dd></div>
+      <div><dt>Execução</dt><dd>ONNX Runtime Web, em WebGPU ou, na falta dele, WASM</dd></div>
+      <div><dt>Privacidade</dt><dd>Nada sai do dispositivo</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="credits">
+    <h2>Créditos</h2>
+    <ul>
+      <li><b>tiny-voca</b> Muhammed Nazeem, Apache-2.0</li>
+      <li><b>tiny-voca-ptbr</b> SemFence/Gustavo Toledo, Apache-2.0</li>
+      <li><b>dizione-ptbr-js</b> SemFence, Apache-2.0; léxico CC-BY-4.0</li>
+      <li><b>ONNX Runtime Web</b> MIT</li>
+    </ul>
+  </div>
+  <div class="signature">
+    <img src="assets/marca/naranja-labs.svg" alt="Naranja Labs" width="372" height="56" loading="lazy">
+    <p>voz-ptbr é um produto da Naranja Labs.</p>
+  </div>
+</footer>
+
+<noscript><p class="noscript">O voz-ptbr precisa de JavaScript para gerar a voz no navegador.</p></noscript>
+<script src="player.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
