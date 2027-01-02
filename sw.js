@@ -1,6 +1,6 @@
 // Service worker: guarda a página e todos os arquivos do modelo para abrir offline.
-// Suba CACHE_VERSION quando qualquer arquivo de public/ mudar (o nginx serve sw.js com no-cache).
-const CACHE_VERSION = "laranja-voz-shell-v1";
+// Suba CACHE_VERSION quando qualquer arquivo do site mudar (o sw.js é servido com must-revalidate).
+const CACHE_VERSION = "laranja-voz-shell-v2";
 const PRECACHE = [
   "./",
   "index.html",

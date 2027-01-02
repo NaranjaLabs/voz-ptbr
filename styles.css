@@ -50,7 +50,6 @@ button:disabled { cursor: not-allowed; }
 .skip { position: absolute; left: var(--gutter); top: -80px; z-index: 5; padding: 10px 16px; background: var(--ink); color: var(--ground); }
 .skip:focus { top: 8px; }
 
-.line { fill: none; stroke: var(--ink); stroke-width: 18; stroke-linecap: butt; stroke-linejoin: miter; }
 .ink { fill: var(--ink); }
 .vowel { fill: var(--vowel); }
 .hiss { fill: var(--hiss); }

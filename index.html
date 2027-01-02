@@ -22,24 +22,24 @@
   <div class="masthead">
     <h1>
       <span class="sr">laranja-voz</span>
-      <!-- Lettering built from the same shapes as the score: triangle, disc, bar, ring. -->
-      <svg class="wordmark" viewBox="0 0 968 160" aria-hidden="true" focusable="false">
-        <!-- Lettering in the same geometric language as the score: discs, bars and monoline strokes. -->
-        <g class="line">
-          <path d="M10 10V120"/>                                                      <!-- l -->
-          <g transform="translate(41 0)"><circle cx="44" cy="86" r="34"/><path d="M80 52V120"/></g>   <!-- a -->
-          <g transform="translate(152 0)"><path d="M10 120V52M10 82A28 28 0 0 1 38 54H48"/></g>        <!-- r -->
-          <g transform="translate(231 0)"><circle cx="44" cy="86" r="34"/><path d="M80 52V120"/></g>   <!-- a -->
-          <g transform="translate(342 0)"><path d="M10 120V52M10 84C10 64 22 52 42 52C62 52 74 64 74 84V120"/></g> <!-- n -->
-          <g transform="translate(447 0)">
-            <circle class="ink" cx="50" cy="16" r="9"/>
-            <path d="M50 52V118C50 136 40 146 24 143"/>                              <!-- j -->
-          </g>
-          <g transform="translate(531 0)"><circle cx="44" cy="86" r="34"/><path d="M80 52V120"/></g>   <!-- a -->
-          <rect class="hiss" x="642" y="77" width="46" height="18"/>                  <!-- - -->
-          <g transform="translate(710 0)"><path d="M9 52L33 120L57 52"/></g>          <!-- v -->
-          <circle class="vowel" cx="836" cy="86" r="38"/>                             <!-- o -->
-          <g transform="translate(896 0)"><path d="M9 52H59L9 120H62"/></g>           <!-- z -->
+      <!-- Solid lettering cut from the score's shapes: bars, discs, a quarter disc for the r, a triangle for the v.
+           Every letter is a filled path on one grid (x-height 80, stem 26), so no font is needed. -->
+      <svg class="wordmark" viewBox="0 0 779 160" aria-hidden="true" focusable="false">
+        <g class="ink">
+          <g><path d="M0 0h26v120H0z"/></g>  <!-- l -->
+          <g transform="translate(32 0)"><path fill-rule="evenodd" d="M86 40v80H60v-5.4A40 40 0 1 1 40 40zM40 65a15 15 0 1 1 0 30a15 15 0 1 1 0-30z"/></g>  <!-- a -->
+          <g transform="translate(126 0)"><path d="M0 40h58a32 32 0 0 1-32 32v48H0z"/></g>  <!-- r -->
+          <g transform="translate(180 0)"><path fill-rule="evenodd" d="M86 40v80H60v-5.4A40 40 0 1 1 40 40zM40 65a15 15 0 1 1 0 30a15 15 0 1 1 0-30z"/></g>  <!-- a -->
+          <g transform="translate(274 0)"><path d="M0 40h42a40 40 0 0 1 40 40v40H56V81a15 15 0 0 0-30 0v39H0z"/></g>  <!-- n -->
+          <g transform="translate(365 0)"><path d="M0 40h26v82a38 38 0 0 1-38 38v-26a12 12 0 0 0 12-12z"/></g>  <!-- j -->
+          <g transform="translate(398 0)"><path fill-rule="evenodd" d="M86 40v80H60v-5.4A40 40 0 1 1 40 40zM40 65a15 15 0 1 1 0 30a15 15 0 1 1 0-30z"/></g>  <!-- a -->
+        </g>
+        <g class="vowel">
+          <circle cx="378" cy="15" r="15"/>  <!-- dot of the j -->
+          <g transform="translate(493 0)"><path d="M0 69h34v22H0z"/></g>  <!-- hyphen -->
+          <g transform="translate(533 0)"><path d="M0 40h92l-46 80z"/></g>  <!-- v -->
+          <g transform="translate(615 0)"><circle cx="40" cy="80" r="40"/></g>  <!-- o -->
+          <g transform="translate(701 0)"><path d="M2 40h76v25L41 95h37v25H0V95l37-30H2z"/></g>  <!-- z -->
         </g>
       </svg>
     </h1>
