@@ -1,0 +1,8 @@
+{
+  // laranja-voz: site estático servido pelo Cloudflare Workers (Static Assets),
+  // com domínio próprio. Deploy: `wrangler deploy` na raiz do repositório.
+  "name": "laranja-voz",
+  "compatibility_date": "2027-01-02",
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "laranja-voz.naranjalabs.dev", "custom_domain": true }]
+}

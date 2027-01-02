@@ -7,9 +7,10 @@ tudo servido localmente, sem CDN nem backend. Um service worker (`sw.js`)
 guarda a página e os assets: depois da primeira visita (≈30 MB), abre e
 sintetiza **offline**.
 
-No ar em **https://laranja-voz.naranjalabs.dev** — Cloudflare Pages, deploy
-direto dos arquivos estáticos da raiz deste repositório (sem nginx, sem
-Docker). Código em https://github.com/NaranjaLabs/laranja-voz.
+No ar em **https://laranja-voz.naranjalabs.dev** — Cloudflare **Workers (Static
+Assets)**, domínio próprio e certificado automáticos, deploy direto dos arquivos
+estáticos da raiz deste repositório (sem nginx, sem Docker, sem VPS). Código em
+https://github.com/NaranjaLabs/laranja-voz.
 
 ## Rodar localmente
 
@@ -19,11 +20,14 @@ python3 -m http.server 8765          # na raiz deste repositório (ou de webapp/
 # abra http://127.0.0.1:8765/?provider=webgpu   (WebGPU experimental)
 ```
 
-## Publicar (Cloudflare Pages, wrangler)
+## Publicar (Cloudflare Workers, wrangler)
 
 ```bash
-wrangler pages deploy . --project-name laranja-voz --branch main
+wrangler deploy        # usa wrangler.jsonc: assets da raiz + rota laranja-voz.naranjalabs.dev (custom domain)
 ```
+
+O domínio e o certificado são provisionados pelo próprio Cloudflare no deploy
+(`routes[].custom_domain`).
 
 ## Estrutura (raiz do repositório = raiz do site)
 
@@ -35,6 +39,7 @@ wrangler pages deploy . --project-name laranja-voz --branch main
 - `assets/dizione/` — fonemizador pt-BR (dizione-ptbr-js) + dados.
 - `assets/ort/` — ONNX Runtime Web 1.22.0 (WebGPU/WASM).
 - `assets/marca/` — logo e favicon da Naranja Labs.
+- `wrangler.jsonc`, `.assetsignore` — config do Cloudflare Workers (assets da raiz, domínio próprio).
 
 ## Medido (Chrome headless, Mac M4)
 
