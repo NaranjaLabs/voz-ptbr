@@ -1,4 +1,4 @@
-/* voz-ptbr, by Naranja Labs. The brand's oranges, cream and dark brown, in flat colour and plain geometry. */
+/* laranja-voz, by Naranja Labs. The brand's oranges, cream and dark brown, in flat colour and plain geometry. */
 
 /* Each surface sets the same few names; everything drawn on it, the canvas included, follows. */
 :root {
@@ -50,6 +50,7 @@ button:disabled { cursor: not-allowed; }
 .skip { position: absolute; left: var(--gutter); top: -80px; z-index: 5; padding: 10px 16px; background: var(--ink); color: var(--ground); }
 .skip:focus { top: 8px; }
 
+.line { fill: none; stroke: var(--ink); stroke-width: 18; stroke-linecap: butt; stroke-linejoin: miter; }
 .ink { fill: var(--ink); }
 .vowel { fill: var(--vowel); }
 .hiss { fill: var(--hiss); }
@@ -63,9 +64,9 @@ button:disabled { cursor: not-allowed; }
 
 /* Masthead */
 .hero { padding: 0 var(--edge) 56px; }
-.masthead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; align-items: end; padding: 32px 0 26px; }
+.masthead { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px 48px; align-items: end; padding: 32px 0 26px; }
 .masthead h1 { line-height: 0; }
-.wordmark { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.wordmark { width: 100%; max-width: 560px; height: auto; overflow: visible; }
 .intro { max-width: 34em; font-size: 18px; text-wrap: pretty; padding-bottom: 14px; }
 
 /* Score */
@@ -209,7 +210,7 @@ footer b { display: block; }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .masthead { padding: 22px 0 18px; gap: 16px; }
-  .wordmark { max-width: 300px; }
+  .wordmark { max-width: 100%; }
   .intro { font-size: 16px; line-height: 1.42; }
   #score { height: 132px; }
   .state { flex-wrap: wrap; min-height: 68px; align-content: center; }

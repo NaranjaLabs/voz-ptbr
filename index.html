@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>voz-ptbr, da Naranja Labs: voz em português do Brasil</title>
+<title>laranja-voz, da Naranja Labs: voz em português do Brasil</title>
 <meta name="description" content="Escreva em português do Brasil e ouça na hora. Um modelo de voz de 4,5 milhões de parâmetros que roda inteiro no navegador. Um produto da Naranja Labs.">
 <meta name="theme-color" content="#FFFDFB">
 <link rel="icon" type="image/svg+xml" href="assets/marca/favicon.svg">
@@ -21,20 +21,26 @@
 <div class="hero">
   <div class="masthead">
     <h1>
-      <span class="sr">voz-ptbr</span>
+      <span class="sr">laranja-voz</span>
       <!-- Lettering built from the same shapes as the score: triangle, disc, bar, ring. -->
-      <svg class="wordmark" viewBox="0 0 610 160" aria-hidden="true" focusable="false">
-        <g class="ink">
-          <path d="M0 40h88L44 120z"/>
-          <path d="M188 40h74v19l-43 41h43v20h-76v-19l43-41h-41z"/>
-          <path d="M328 40h20v120h-20z"/>
-          <path d="M426 8h20v112h-20zM412 40h48v20h-48z"/>
-          <path d="M474 0h20v120h-20z"/>
-          <path d="M568 40h20v80h-20z"/>
+      <svg class="wordmark" viewBox="0 0 968 160" aria-hidden="true" focusable="false">
+        <!-- Lettering in the same geometric language as the score: discs, bars and monoline strokes. -->
+        <g class="line">
+          <path d="M10 10V120"/>                                                      <!-- l -->
+          <g transform="translate(41 0)"><circle cx="44" cy="86" r="34"/><path d="M80 52V120"/></g>   <!-- a -->
+          <g transform="translate(152 0)"><path d="M10 120V52M10 82A28 28 0 0 1 38 54H48"/></g>        <!-- r -->
+          <g transform="translate(231 0)"><circle cx="44" cy="86" r="34"/><path d="M80 52V120"/></g>   <!-- a -->
+          <g transform="translate(342 0)"><path d="M10 120V52M10 84C10 64 22 52 42 52C62 52 74 64 74 84V120"/></g> <!-- n -->
+          <g transform="translate(447 0)">
+            <circle class="ink" cx="50" cy="16" r="9"/>
+            <path d="M50 52V118C50 136 40 146 24 143"/>                              <!-- j -->
+          </g>
+          <g transform="translate(531 0)"><circle cx="44" cy="86" r="34"/><path d="M80 52V120"/></g>   <!-- a -->
+          <rect class="hiss" x="642" y="77" width="46" height="18"/>                  <!-- - -->
+          <g transform="translate(710 0)"><path d="M9 52L33 120L57 52"/></g>          <!-- v -->
+          <circle class="vowel" cx="836" cy="86" r="38"/>                             <!-- o -->
+          <g transform="translate(896 0)"><path d="M9 52H59L9 120H62"/></g>           <!-- z -->
         </g>
-        <g class="ring"><circle cx="368" cy="80" r="30"/><circle cx="514" cy="80" r="30"/><path d="M578 82a32 32 0 0 1 32-32"/></g>
-        <circle class="vowel" cx="137" cy="80" r="40"/>
-        <path class="hiss" d="M276 70h38v20h-38z"/>
       </svg>
     </h1>
     <p class="intro">Escreva em português do Brasil e ouça na hora. É um modelo de voz (TTS) com 4,5&nbsp;milhões de parâmetros que roda 100% no seu navegador e, depois de carregado, funciona até sem internet.</p>
@@ -122,7 +128,7 @@
   <section class="legend onDark" aria-labelledby="legendTitle">
     <div class="legendIntro">
       <h2 id="legendTitle">Cada som tem uma forma</h2>
-      <p>Antes de falar, o voz-ptbr converte o texto em fonemas. O desenho lá em cima é essa lista: enquanto você digita ele é um rascunho feito pelas letras; quando você ouve, passa a usar os fonemas e o volume do áudio de verdade.</p>
+      <p>Antes de falar, o laranja-voz converte o texto em fonemas. O desenho lá em cima é essa lista: enquanto você digita ele é um rascunho feito pelas letras; quando você ouve, passa a usar os fonemas e o volume do áudio de verdade.</p>
     </div>
     <ul class="shapes">
       <li><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="vowel" cx="24" cy="48" r="23"/><circle class="vowel" cx="60" cy="13" r="11"/></svg><h3>Vogais</h3><p>Quanto mais aberta a boca, maior e mais baixo o disco: <i>a</i> embaixo, <i>i</i> e <i>u</i> no alto.</p></li>
@@ -137,7 +143,7 @@
   <section class="about" aria-labelledby="aboutTitle">
     <div class="aboutIntro">
       <h2 id="aboutTitle">Sobre</h2>
-      <p>O voz-ptbr é a voz sintética da Naranja Labs para o português do Brasil.</p>
+      <p>O laranja-voz é a voz sintética da Naranja Labs para o português do Brasil.</p>
       <p>O texto que você escreve e o áudio que sai dele ficam no seu aparelho. Não há servidor de voz, conta nem envio de dados.</p>
     </div>
     <dl class="facts">
@@ -166,11 +172,11 @@
   </div>
   <div class="signature">
     <img src="assets/marca/naranja-labs.svg" alt="Naranja Labs" width="372" height="56" loading="lazy">
-    <p>voz-ptbr é um produto da Naranja Labs.</p>
+    <p>laranja-voz é um produto da Naranja Labs.</p>
   </div>
 </footer>
 
-<noscript><p class="noscript">O voz-ptbr precisa de JavaScript para gerar a voz no navegador.</p></noscript>
+<noscript><p class="noscript">O laranja-voz precisa de JavaScript para gerar a voz no navegador.</p></noscript>
 <script src="player.js"></script>
 <script type="module" src="app.js"></script>
 </body>

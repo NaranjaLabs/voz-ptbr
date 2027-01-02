@@ -552,7 +552,7 @@ function save() {
   if (!clip) return;
   const link = document.createElement("a");
   link.href = URL.createObjectURL(wav(clip.audio, clip.rate));
-  link.download = `voz-ptbr-${clip.voice}.wav`;
+  link.download = `laranja-voz-${clip.voice}.wav`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }

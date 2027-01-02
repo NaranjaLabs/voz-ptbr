@@ -1,6 +1,6 @@
 // Service worker: guarda a página e todos os arquivos do modelo para abrir offline.
 // Suba CACHE_VERSION quando qualquer arquivo de public/ mudar (o nginx serve sw.js com no-cache).
-const CACHE_VERSION = "voz-ptbr-shell-v2";
+const CACHE_VERSION = "laranja-voz-shell-v1";
 const PRECACHE = [
   "./",
   "index.html",
@@ -37,7 +37,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_VERSION && key.startsWith("voz-ptbr-shell-")).map((key) => caches.delete(key))
+        keys.filter((key) => key !== CACHE_VERSION && key.startsWith("laranja-voz-shell-")).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );

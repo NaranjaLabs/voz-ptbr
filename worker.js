@@ -21,7 +21,7 @@ async function download(url, label) {
   const key = `${url}?v=${VERSION}`;
   let store = null;
   try {
-    store = await caches.open("voz-ptbr-" + VERSION);
+    store = await caches.open("laranja-voz-" + VERSION);
     const hit = await store.match(key);
     if (hit) return new Uint8Array(await hit.arrayBuffer());
   } catch (error) { store = null; }
@@ -142,7 +142,7 @@ function limitPeak(samples) {
 }
 
 // Shown when no sentence of a text could be read. tiny_voca.infer.speak_text says the same.
-const PORTUGUESE_ONLY = "O voz-ptbr só lê português do Brasil (pt-BR) por enquanto.";
+const PORTUGUESE_ONLY = "O laranja-voz só lê português do Brasil (pt-BR) por enquanto.";
 
 async function speak({ id, text, voice, speed }) {
   const started = performance.now();

@@ -1,4 +1,4 @@
-voz-ptbr — webapp
+laranja-voz — webapp
 =================
 
 Aplicação estática que roda o modelo de voz pt-BR (4,5 M parâmetros, ONNX int8)
